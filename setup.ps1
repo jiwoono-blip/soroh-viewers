@@ -12,8 +12,7 @@ $auth   = 'C:\Users\highc\OneDrive\Desktop\Marketing_Agent\tools\cafe24_mcp\auth
 
 New-Item -ItemType Directory -Force $cfgDir | Out-Null
 if (-not (Test-Path $cfg)) {
-  '{ "mall_id": "soroh", "client_id": "REPLACE_CLIENT_ID", "client_secret": "REPLACE_CLIENT_SECRET", "redirect_uri": "https://soroh.kr" }' |
-    Set-Content -Encoding utf8 $cfg
+  [IO.File]::WriteAllText($cfg, '{ "mall_id": "soroh", "client_id": "REPLACE_CLIENT_ID", "client_secret": "REPLACE_CLIENT_SECRET", "redirect_uri": "https://soroh.kr" }')   # BOM 없이
 }
 $c = Get-Content $cfg -Raw -Encoding utf8 | ConvertFrom-Json
 if ($c.client_id -like 'REPLACE*' -or $c.client_secret -like 'REPLACE*') {
