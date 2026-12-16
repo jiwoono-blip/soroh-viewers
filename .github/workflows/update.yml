@@ -1,7 +1,12 @@
 name: update-viewers
 on:
   schedule:
-    - cron: "10 21 * * *"   # 매일 06:10 KST
+    # GitHub 예약 실행은 몇 시간씩 밀리거나 빠지기도 해서(12/15·16 확인) 여러 번 걸어 둠. 이미 갱신된 날은 update.py가 바로 끝냄
+    - cron: "7 15 * * *"    # 00:07 KST
+    - cron: "10 21 * * *"   # 06:10 KST
+    - cron: "37 23 * * *"   # 08:37 KST
+    - cron: "17 2 * * *"    # 11:17 KST
+    - cron: "47 5 * * *"    # 14:47 KST
   workflow_dispatch:
 concurrency:
   group: update-viewers     # 토큰이 갱신마다 바뀌므로 동시에 두 번 돌지 않게

@@ -31,6 +31,15 @@ def http(url, data=None, headers=None):
 
 
 def main():
+    # 하루 여러 번 실행(예약 여러 개 + PC 백업): 어제까지 값이 이미 있으면 토큰도 건드리지 않고 끝냄
+    yday = (datetime.now(KST).date() - timedelta(days=1)).isoformat()
+    try:
+        with open(DATA, encoding="utf-8") as f:
+            if json.load(f).get("to") == yday and os.environ.get("FORCE") != "1":
+                print(f"이미 {yday}까지 갱신됨, 건너뜀")
+                return
+    except (OSError, ValueError):
+        pass
     mall, cid, secret = os.environ["CAFE24_MALL_ID"], os.environ["CAFE24_CLIENT_ID"], os.environ["CAFE24_CLIENT_SECRET"]
     with open(TOKEN_ENC, "rb") as f:
         tok = json.loads(openssl(["-d", "-a"], f.read()))
